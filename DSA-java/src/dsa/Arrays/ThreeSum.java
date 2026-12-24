@@ -51,26 +51,33 @@ public class ThreeSum {
             int k=n-1;
             while(j<k){
                 int temp=ary[i]+ary[j]+ary[k];
-                if(temp>target){
+                if(temp<target){
                     j++;
                     while(ary[j]==ary[j-1]) j++;
-                }else if(temp<target){
+                }else if(temp>target){
                     k--;
                     while (ary[k]==ary[k+1]) k--;
                 }else {
-                    List<Integer> temp2;
-                    temp2.addAll(ary[i],ary[j],ary[k]);
+                    List<Integer> temp2=new ArrayList<>();
+                    temp2.add(ary[i]);
+                    temp2.add(ary[j]);
+                    temp2.add(ary[k]);
                     answer.add(temp2);
-                    while()
+                    j++;
+                    k--;
+                    while(j>k && (ary[j]==ary[j-1])) j++;
+                    while (j>k && (ary[k]==ary[k+1])) k--;
 
                 }
             }
         }
+        return answer;
     }
 
     static void main() {
         int[] ary={1,2,3,4,5,3,6,11,28,16};
         System.out.println(ThreeSum(ary,9));
         System.out.println(threeSum2(ary,9));
+        System.out.println(threesum3(ary,9));
     }
 }
