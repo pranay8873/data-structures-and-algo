@@ -42,6 +42,31 @@ public class ThreeSum {
         }
         return ans;
     }
+    static Set<List<Integer>> threesum3(int[] ary,int target){
+        int n=ary.length;
+        Set<List<Integer>> answer=new HashSet<>();
+        Arrays.sort(ary);
+        for(int i=0;i<n;i++){
+            int j=i+1;
+            int k=n-1;
+            while(j<k){
+                int temp=ary[i]+ary[j]+ary[k];
+                if(temp>target){
+                    j++;
+                    while(ary[j]==ary[j-1]) j++;
+                }else if(temp<target){
+                    k--;
+                    while (ary[k]==ary[k+1]) k--;
+                }else {
+                    List<Integer> temp2;
+                    temp2.addAll(ary[i],ary[j],ary[k]);
+                    answer.add(temp2);
+                    while()
+
+                }
+            }
+        }
+    }
 
     static void main() {
         int[] ary={1,2,3,4,5,3,6,11,28,16};
